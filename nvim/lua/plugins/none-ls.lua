@@ -7,12 +7,28 @@ return {
 
     null_ls.setup({
       sources = {
-        null_ls.builtins.formatting.stylua,
+        -- Lua is formatted by the stylua LSP that mason-lspconfig enables
         null_ls.builtins.formatting.prettier,
         null_ls.builtins.completion.spell,
       },
     })
 
-    vim.keymap.set("n", "<leader>gf", vim.lsp.buf.format, { desc = "Format buffer" })
+    -- Use exactly one formatter per buffer, otherwise every attached client formats in turn:
+    -- none-ls (prettier) when it supports the filetype, stylua for Lua, else the language server
+    vim.keymap.set("n", "<leader>gf", function()
+      local ft = vim.bo.filetype
+      local has_nls = #require("null-ls.sources").get_available(ft, null_ls.methods.FORMATTING) > 0
+      vim.lsp.buf.format({
+        filter = function(client)
+          if has_nls then
+            return client.name == "null-ls"
+          end
+          if ft == "lua" then
+            return client.name == "stylua"
+          end
+          return true
+        end,
+      })
+    end, { desc = "Format buffer" })
   end,
 }
