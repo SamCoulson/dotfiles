@@ -36,6 +36,34 @@ vim.lsp.config("rust_analyzer", {
   },
 })
 
+-- basedpyright config (enabled by mason-lspconfig)
+vim.lsp.config("basedpyright", {
+  settings = {
+    basedpyright = {
+      -- ruff organises imports
+      disableOrganizeImports = true,
+      analysis = {
+        -- "recommended" (basedpyright's default) is very strict; "standard" matches Pylance
+        typeCheckingMode = "standard",
+      },
+    },
+  },
+  -- Point basedpyright at the project's venv. The client already holds a
+  -- reference to config.settings, so mutate it rather than replacing it.
+  before_init = function(_, config)
+    config.settings.python = config.settings.python or {}
+    config.settings.python.pythonPath = require("util.python").python_path(config.root_dir)
+  end,
+})
+
+-- ruff config (enabled by mason-lspconfig)
+vim.lsp.config("ruff", {
+  on_attach = function(client)
+    -- leave hover to basedpyright, otherwise K shows two popups
+    client.server_capabilities.hoverProvider = false
+  end,
+})
+
 -- Diagnostics UI (global)
 local severity = vim.diagnostic.severity
 
@@ -76,7 +104,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.keymap.set("n", "gd", tb.lsp_definitions, { buffer = ev.buf, silent = true, desc = "Go to definition" })
       vim.keymap.set("n", "gr", tb.lsp_references, { buffer = ev.buf, silent = true, desc = "References" })
       vim.keymap.set("n", "gi", tb.lsp_implementations, { buffer = ev.buf, silent = true, desc = "Go to implementation" })
-      vim.keymap.set("n", "<leader>ds", tb.lsp_document_symbols,
+      vim.keymap.set("n", "<leader>fs", tb.lsp_document_symbols,
         { buffer = ev.buf, silent = true, desc = "Document symbols" })
       vim.keymap.set("n", "<leader>fw", tb.lsp_dynamic_workspace_symbols,
         { buffer = ev.buf, silent = true, desc = "Workspace symbols" })

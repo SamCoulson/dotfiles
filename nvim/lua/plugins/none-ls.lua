@@ -14,7 +14,8 @@ return {
     })
 
     -- Use exactly one formatter per buffer, otherwise every attached client formats in turn:
-    -- none-ls (prettier) when it supports the filetype, stylua for Lua, else the language server
+    -- none-ls (prettier) when it supports the filetype, stylua for Lua, ruff for Python,
+    -- else the language server
     vim.keymap.set("n", "<leader>gf", function()
       local ft = vim.bo.filetype
       local has_nls = #require("null-ls.sources").get_available(ft, null_ls.methods.FORMATTING) > 0
@@ -25,6 +26,9 @@ return {
           end
           if ft == "lua" then
             return client.name == "stylua"
+          end
+          if ft == "python" then
+            return client.name == "ruff"
           end
           return true
         end,

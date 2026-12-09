@@ -17,11 +17,12 @@ return {
         -- otherwise labels them "+1 keymap" or borrows the mapping's own desc.
         { "<leader>b",  group = "Buffer" },
         { "<leader>c",  group = "Code" },
-        { "<leader>d",  group = "Document" },
+        { "<leader>d",  group = "Debug" },
         { "<leader>f",  group = "Find" },
         { "<leader>g",  group = "Format" },
         { "<leader>i",  group = "Inlay hints" },
         { "<leader>r",  group = "Rename" },
+        { "<leader>t",  group = "Test" },
         -- No `<leader>w` group: it is now a real mapping, so which-key should
         -- show "Save file" rather than turning it into a group.
       },

@@ -8,9 +8,12 @@ return {
       "html",
       "clangd",
       "rust_analyzer",
+      "basedpyright", -- Python types, completion, navigation
+      "ruff", -- Python linting, import sorting, formatting
     },
     -- roslyn.nvim manages the C# server itself
-    automatic_enable = { exclude = { "roslyn_ls", "roslyn" } },
+    -- pyright is superseded by basedpyright; running both duplicates every diagnostic
+    automatic_enable = { exclude = { "roslyn_ls", "roslyn", "pyright" } },
   },
   dependencies = {
     {

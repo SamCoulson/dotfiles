@@ -22,6 +22,7 @@ return {
       "c",
       "cpp",
       "rust",
+      "python",
       "vimdoc",
       "bash",
       "json",
