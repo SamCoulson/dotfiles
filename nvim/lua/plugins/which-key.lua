@@ -21,6 +21,7 @@ return {
         { "<leader>f",  group = "Find" },
         { "<leader>g",  group = "Format" },
         { "<leader>i",  group = "Inlay hints" },
+        { "<leader>m",  group = "Markdown" },
         { "<leader>r",  group = "Rename" },
         { "<leader>t",  group = "Test" },
         -- No `<leader>w` group: it is now a real mapping, so which-key should
